@@ -1,0 +1,108 @@
+@font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url(fonts/BarlowCondensed-Medium.ttf); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(fonts/BarlowCondensed-SemiBold.ttf); }
+@font-face { font-family: Parte; font-weight: 400; font-display: swap; src: url(fonts/CourierPrime-Regular.ttf); }
+@font-face { font-family: Parte; font-weight: 700; font-display: swap; src: url(fonts/CourierPrime-Bold.ttf); }
+
+/* Los colores salen de la fábrica: chapa, papel, cinta de aviso y el rojo del camión. */
+:root {
+  --noche: #0a0f11;
+  --chapa: #151d20;
+  --papel: #efe8d6;
+  --apagado: #a9a89c;
+  --aviso: #f5b13d;
+  --camion: #8f1f23;
+  --tinta: #1d2021;
+  --hueco: clamp(4.5rem, 10vw, 8.5rem);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--noche); color: var(--papel); font: 500 1.3rem/1.45 Barlow, "Arial Narrow", sans-serif; -webkit-font-smoothing: antialiased; }
+img, video { display: block; width: 100%; height: auto; }
+a { color: var(--aviso); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 3px solid var(--aviso); outline-offset: 4px; }
+.ancho { width: min(76rem, 100% - 2.5rem); margin-inline: auto; }
+h1, h2, h3 { font-weight: 600; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(2.6rem, 6vw, 4.4rem); }
+
+/* Portada */
+.portada { position: relative; min-height: min(100svh, 62rem); display: flex; align-items: flex-end; padding: 6rem 0 clamp(2.5rem, 6vw, 5rem); overflow: hidden; }
+.fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.portada::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--noche) 4%, rgb(10 15 17 / 0.78) 38%, rgb(10 15 17 / 0.05) 78%); }
+.portada .ancho { position: relative; z-index: 1; }
+h1 { font-size: clamp(5rem, 19vw, 15rem); line-height: 0.82; margin-left: -0.03em; }
+.lema { margin-top: 1rem; color: var(--aviso); font-size: clamp(1.25rem, 2.4vw, 1.7rem); }
+.oferta { max-width: 38rem; margin-top: 1.4rem; font-size: clamp(1.35rem, 2.2vw, 1.6rem); }
+.acciones { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
+.boton { display: inline-block; padding: 0.75em 1.3em 0.8em; background: var(--aviso); color: var(--tinta); font-weight: 600; font-size: 1.35rem; line-height: 1.1; text-decoration: none; border-radius: 3px; transition: background-color 0.15s; }
+.boton:hover { background: #ffc65f; }
+.segundo { background: var(--papel); }
+.segundo:hover { background: #fff; }
+.nota { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; margin-top: 1.6rem; font-size: 1.35rem; }
+.pronto { padding: 0.25em 0.6em 0.3em; background: var(--camion); font-weight: 600; font-size: 1.6rem; line-height: 1; }
+
+/* La línea, con los letreros de las máquinas */
+.puesto { padding-top: var(--hueco); }
+.entrada { max-width: 36rem; margin-top: 1.1rem; font-size: 1.5rem; }
+.linea { list-style: none; counter-reset: paso; padding: 0; margin: 2.8rem 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+.linea li { counter-increment: paso; }
+.linea b { display: flex; align-items: center; min-height: 5rem; padding: 0.7rem 1rem; background: #0b0c0c; border: 5px solid #7a4a1c; color: var(--aviso); font-weight: 600; font-size: clamp(1.4rem, 2.3vw, 1.9rem); line-height: 1; text-transform: uppercase; }
+.linea b::before { content: counter(paso); margin-right: 0.6em; color: var(--papel); }
+.linea span { display: block; margin-top: 0.9rem; color: var(--apagado); }
+figcaption { margin-top: 0.7rem; color: var(--apagado); font: 400 1rem/1.4 Parte, monospace; }
+
+/* El pueblo */
+.pueblo { position: relative; margin-top: var(--hueco); }
+.pueblo img { height: clamp(34rem, 78vw, 58rem); object-fit: cover; }
+.pueblo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--noche), rgb(10 15 17 / 0) 22%, rgb(10 15 17 / 0) 45%, var(--noche)); }
+.pueblo .ancho { position: absolute; z-index: 1; inset: auto 0 2.5rem; }
+.pueblo p { max-width: 38rem; margin-top: 1rem; font-size: clamp(1.3rem, 2.2vw, 1.55rem); }
+
+/* Partes */
+.partes { padding-top: var(--hueco); }
+.rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 1.6rem; margin-top: 2.4rem; }
+.grande { grid-column: 1 / -1; }
+
+/* Condiciones */
+.condiciones { padding: var(--hueco) 0; }
+dl { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+dl div { padding: 1.2rem 0; border-top: 1px solid #37423f; }
+dt { font-weight: 600; font-size: 1.55rem; }
+dd { margin: 0.2rem 0 0; color: #cfcbbd; }
+
+/* Estado: una hoja de papel */
+.descarga { background: var(--camion); padding: clamp(2.5rem, 7vw, 6rem) 1.25rem; }
+.albaran { max-width: 62rem; margin: auto; padding: clamp(1.6rem, 4.5vw, 3.6rem); background: var(--papel); color: var(--tinta); font: 400 1.1rem/1.5 Parte, monospace; }
+.albaran h2, .albaran h3 { font-family: Barlow, sans-serif; }
+.ref { margin-top: 0.8rem; padding-bottom: 1.4rem; border-bottom: 2px solid var(--tinta); }
+.ref + p { margin-top: 1.4rem; }
+
+/* Novedades */
+.novedades { padding: var(--hueco) 0 3rem; }
+.version { display: grid; grid-template-columns: 13rem 1fr; gap: 0.6rem 2rem; padding: 1.6rem 0; border-top: 1px solid #37423f; }
+.novedades h2 { margin-bottom: 2rem; }
+.version h3 { font-size: 2.1rem; }
+.version time { display: block; margin-top: 0.4rem; color: var(--apagado); font: 400 1rem/1.3 Parte, monospace; }
+.version ul { padding-left: 1.2rem; max-width: 44rem; }
+.version li + li { margin-top: 0.35rem; }
+.novedades > p { margin-top: 1.6rem; }
+
+footer { padding: 2rem 0 3.5rem; border-top: 1px solid #37423f; color: var(--apagado); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem; }
+
+/* Créditos */
+.creditos { padding: 4rem 0; }
+.creditos .tabla { overflow-x: auto; margin: 2rem 0; }
+.creditos table { border-collapse: collapse; min-width: 46rem; width: 100%; font-size: 1.1rem; }
+.creditos th, .creditos td { text-align: left; vertical-align: top; padding: 0.7rem 1rem 0.7rem 0; border-top: 1px solid #37423f; overflow-wrap: anywhere; }
+.creditos p { max-width: 46rem; margin-top: 1rem; }
+
+@media (max-width: 52rem) {
+  .linea { grid-template-columns: 1fr 1fr; }
+  .rejilla, dl, .version { grid-template-columns: 1fr; }
+}
+@media (max-width: 30rem) {
+  .linea { grid-template-columns: 1fr; }
+  .linea b { min-height: 3.6rem; }
+  .boton { width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
