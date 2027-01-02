@@ -51,6 +51,12 @@ h1 { font-size: clamp(5rem, 19vw, 15rem); line-height: 0.82; margin-left: -0.03e
 .linea span { display: block; margin-top: 0.9rem; color: var(--apagado); }
 figcaption { margin-top: 0.7rem; color: var(--apagado); font: 400 1rem/1.4 Parte, monospace; }
 
+/* La plantilla, como en el tablón */
+.plantilla { padding-top: var(--hueco); }
+.caras { list-style: none; padding: 0; margin: 2.4rem 0 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.6rem 0.8rem; }
+.caras b { display: block; margin-top: 0.6rem; font-weight: 600; font-size: 1.45rem; line-height: 1.1; }
+.caras span { display: block; margin-top: 0.2rem; color: var(--apagado); font-size: 1.05rem; line-height: 1.25; }
+
 /* El pueblo */
 .pueblo { position: relative; margin-top: var(--hueco); }
 .pueblo img { height: clamp(34rem, 78vw, 58rem); object-fit: cover; }
@@ -98,10 +104,12 @@ footer { padding: 2rem 0 3.5rem; border-top: 1px solid #37423f; color: var(--apa
 
 @media (max-width: 52rem) {
   .linea { grid-template-columns: 1fr 1fr; }
+  .caras { grid-template-columns: repeat(4, 1fr); }
   .rejilla, dl, .version { grid-template-columns: 1fr; }
 }
 @media (max-width: 30rem) {
   .linea { grid-template-columns: 1fr; }
+  .caras { grid-template-columns: 1fr 1fr; }
   .linea b { min-height: 3.6rem; }
   .boton { width: 100%; text-align: center; }
 }
